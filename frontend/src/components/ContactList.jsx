@@ -13,7 +13,7 @@ export default function ContactList({ setContacts, contacts }) {
       const query = `?status=${filter}&search=${search}`;
 
       const fetchPromise = axios
-        .get(`http://localhost:5000/contacts${query}`)
+        .get(`https://connectra-1.onrender.com/contacts${query}`)
         .then((res) => setContacts(res.data))
         .catch((err) => console.log(err));
 
@@ -30,7 +30,7 @@ export default function ContactList({ setContacts, contacts }) {
 
   const handleStatusChange = async (id, status) => {
     try {
-      await axios.put(`http://localhost:5000/contacts/${id}`, { status });
+      await axios.put(`https://connectra-1.onrender.com/contacts/${id}`, { status });
       setContacts((prev) =>
         prev.map((c) =>
           c._id === id ? { ...c, status } : c
@@ -44,7 +44,7 @@ export default function ContactList({ setContacts, contacts }) {
   const handleDelete = async (id) => {
     if (confirm("Are you sure you want to delete?")) {
       try {
-        await axios.delete(`http://localhost:5000/contacts/${id}`);
+        await axios.delete(`/contacts/${id}`);https://connectra-1.onrender.com
         setContacts((prev) =>
           prev.filter((c) => c._id !== id)
         );
