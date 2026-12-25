@@ -1,7 +1,7 @@
 import  {useState} from "react";
 import React from 'react'
-import ContactForm from './components/contactform'
-import ContactList from './components/contactlist'
+import ContactForm from './components/contactForm'
+import ContactList from './components/contactList'
 
 export default function App(){
       const[contacts,setContacts]=useState([]);
