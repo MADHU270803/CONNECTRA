@@ -44,7 +44,7 @@ export default function ContactList({ setContacts, contacts }) {
   const handleDelete = async (id) => {
     if (confirm("Are you sure you want to delete?")) {
       try {
-        await axios.delete(`/contacts/${id}`);https://connectra-1.onrender.com
+                await axios.delete(`https://connectra-1.onrender.com/contacts/${id}`);
         setContacts((prev) =>
           prev.filter((c) => c._id !== id)
         );
